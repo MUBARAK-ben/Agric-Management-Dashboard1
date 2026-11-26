@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VerdantField Ops | Farm Activities, Crop Records &amp; Production Tracking</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-badge">VF</span>
+        <div>
+          <strong>VerdantField</strong>
+          <small>Crops &bull; Field Ops &bull; Yield</small>
+        </div>
+      </div>
+
+      <nav class="side-nav" aria-label="Farm management modules">
+        <button type="button" class="nav-btn active" data-view="crops">
+          <span>Crop Records</span>
+          <span id="navCropCount" class="nav-pill">0</span>
+        </button>
+        <button type="button" class="nav-btn" data-view="activities">
+          <span>Farm Activities</span>
+          <span id="navActivityCount" class="nav-pill">0</span>
+        </button>
+        <button type="button" class="nav-btn" data-view="production">
+          <span>Production &amp; Yield</span>
+          <span id="navHarvestCount" class="nav-pill">0</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button type="button" id="resetAgriDemoBtn" class="btn btn-ghost-light btn-sm btn-block">
+          Reset Demo Data
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Area -->
+    <div class="main-area">
+      <header class="topbar">
+        <div>
+          <h1 id="viewTitle">Crop Records</h1>
+          <p id="viewSubtitle" class="muted-text">Manage farm plots, crop varieties, planting dates, and growth stages.</p>
+        </div>
+        <div class="topbar-actions">
+          <button type="button" id="openLogActivityBtn" class="btn btn-outline">+ Log Activity</button>
+          <button type="button" id="openAddCropBtn" class="btn btn-primary">+ Add Crop Plot</button>
+        </div>
+      </header>
+
+      <!-- KPI Strip -->
+      <section class="kpi-grid" aria-label="Farm summary metrics">
+        <div class="kpi-card">
+          <span class="kpi-label">Active Land</span>
+          <strong id="kpiAreaHa" class="kpi-value">0.0 ha</strong>
+          <span id="kpiPlotCount" class="kpi-trend">0 registered plots</span>
+        </div>
+
+        <div class="kpi-card">
+          <span class="kpi-label">Field Activity Cost</span>
+          <strong id="kpiActivityCost" class="kpi-value warn-text">₦0</strong>
+          <span id="kpiActivityTotal" class="kpi-trend">0 logged operations</span>
+        </div>
+
+        <div class="kpi-card">
+          <span class="kpi-label">Total Harvested</span>
+          <strong id="kpiHarvestKg" class="kpi-value positive">0 kg</strong>
+          <span id="kpiHarvestBatches" class="kpi-trend">0 harvest batches</span>
+        </div>
+
+        <div class="kpi-card">
+          <span class="kpi-label">Yield vs. Target</span>
+          <strong id="kpiYieldRate" class="kpi-value">0%</strong>
+          <span class="kpi-trend">Actual vs. expected output</span>
+        </div>
+      </section>
+
+      <!-- VIEW 1: CROP RECORDS -->
+      <section id="view-crops" class="view-panel">
+        <div class="toolbar">
+          <div class="filter-group">
+            <select id="cropStageFilter" class="select-control">
+              <option value="all">All Growth Stages</option>
+              <option value="Planted">Planted</option>
+              <option value="Vegetative">Vegetative</option>
+              <option value="Flowering / Maturing">Flowering / Maturing</option>
+              <option value="Harvested">Harvested</option>
+            </select>
+          </div>
+          <input type="search" id="cropSearchInput" class="search-input" placeholder="Search plot ID, crop, or variety..." />
+        </div>
+
+        <div class="card-surface">
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Plot ID</th>
+                  <th>Crop &amp; Variety</th>
+                  <th>Area</th>
+                  <th>Planted</th>
+                  <th>Expected Yield</th>
+                  <th>Stage</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="cropsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 2: FARM ACTIVITIES -->
+      <section id="view-activities" class="view-panel hidden">
+        <div class="toolbar">
+          <div class="filter-group">
+            <select id="activityTypeFilter" class="select-control">
+              <option value="all">All Activity Types</option>
+              <option value="Land Prep">Land Prep</option>
+              <option value="Planting">Planting</option>
+              <option value="Irrigation">Irrigation</option>
+              <option value="Fertilizer / Care">Fertilizer / Care</option>
+              <option value="Weeding">Weeding</option>
+              <option value="Harvesting">Harvesting</option>
+            </select>
+            <input type="search" id="activitySearchInput" class="search-input" placeholder="Search plot, task, or lead..." />
+          </div>
+
+          <button type="button" id="quickLogActivityBtn" class="btn btn-accent btn-sm">+ Log Farm Activity</button>
+        </div>
+
+        <div class="card-surface">
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Log ID</th>
+                  <th>Date</th>
+                  <th>Plot &amp; Crop</th>
+                  <th>Activity</th>
+                  <th>Assigned Lead</th>
+                  <th>Notes</th>
+                  <th>Cost</th>
+                </tr>
+              </thead>
+              <tbody id="activitiesTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 3: PRODUCTION & YIELD -->
+      <section id="view-production" class="view-panel hidden">
+        <div class="toolbar">
+          <input type="search" id="productionSearchInput" class="search-input" placeholder="Filter harvest batches by plot, crop, or grade..." />
+          <button type="button" id="openRecordHarvestBtn" class="btn btn-accent btn-sm">+ Record Harvest Batch</button>
+        </div>
+
+        <div id="productionList" class="production-grid"></div>
+      </section>
+    </div>
+  </div>
+
+  <!-- Modal -->
+  <div id="agriModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="agriModalTitle">Modal</h3>
+        <button type="button" id="closeAgriModalBtn" class="close-btn" aria-label="Close">&times;</button>
+      </div>
+      <div id="agriModalBody"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
